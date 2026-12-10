@@ -405,6 +405,90 @@ export const programs = [
     "category": "Strings",
     "description": "Join two strings with strcat and compare strings with strcmp.",
     "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char a[100], b[50];\n    scanf(\"%49s %49s\", a, b);\n    strcat(a, b);\n    printf(\"Joined = %s\\n\", a);\n    printf(\"Compare = %d\\n\", strcmp(b, a));\n    return 0;\n}"
+  },
+  {
+    "id": 59,
+    "title": "Star Triangle Pattern",
+    "category": "Patterns",
+    "description": "Print a right-angled triangle using nested loops.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int n, i, j;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= i; j++) printf(\"* \");\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+  },
+  {
+    "id": 60,
+    "title": "Inverted Star Triangle",
+    "category": "Patterns",
+    "description": "Print an inverted right-angled triangle using nested loops.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int n, i, j;\n    scanf(\"%d\", &n);\n    for (i = n; i >= 1; i--) {\n        for (j = 1; j <= i; j++) printf(\"* \");\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+  },
+  {
+    "id": 61,
+    "title": "Number Triangle Pattern",
+    "category": "Patterns",
+    "description": "Print increasing numbers in a triangle using nested loops.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int n, i, j;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= i; j++) printf(\"%d \", j);\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+  },
+  {
+    "id": 62,
+    "title": "Nested Loop Multiplication Grid",
+    "category": "Nested Loops",
+    "description": "Display a multiplication grid using two nested loops.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int n, i, j;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= n; j++) printf(\"%4d\", i * j);\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+  },
+  {
+    "id": 63,
+    "title": "Increment and Decrement Operators",
+    "category": "Operators",
+    "description": "Demonstrate pre-increment, post-increment, pre-decrement and post-decrement.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int a = 5, b = 5;\n    printf(\"Post-increment = %d\\n\", a++);\n    printf(\"After post-increment = %d\\n\", a);\n    printf(\"Pre-increment = %d\\n\", ++b);\n    printf(\"Post-decrement = %d\\n\", b--);\n    printf(\"After post-decrement = %d\\n\", b);\n    printf(\"Pre-decrement = %d\\n\", --a);\n    return 0;\n}"
+  },
+  {
+    "id": 64,
+    "title": "Counter-Controlled for Loop",
+    "category": "Loops",
+    "description": "Repeat a task a fixed number of times using a counter-controlled for loop.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int n, i, sum = 0;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) sum += i;\n    printf(\"Sum = %d\\n\", sum);\n    return 0;\n}"
+  },
+  {
+    "id": 65,
+    "title": "Entry-Controlled while Loop",
+    "category": "Loops",
+    "description": "Use a while loop that checks its condition before each iteration.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int n, i = 1;\n    scanf(\"%d\", &n);\n    while (i <= n) {\n        printf(\"%d \", i);\n        i++;\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+  },
+  {
+    "id": 66,
+    "title": "Exit-Controlled do-while Loop",
+    "category": "Loops",
+    "description": "Use a do-while loop that executes its body at least once.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int n, i = 1;\n    scanf(\"%d\", &n);\n    do {\n        printf(\"%d \", i);\n        i++;\n    } while (i <= n);\n    printf(\"\\n\");\n    return 0;\n}"
+  },
+  {
+    "id": 67,
+    "title": "Sentinel-Controlled Statistics",
+    "category": "Statistics",
+    "description": "Read values until -1 and calculate count, sum, minimum, maximum and average.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int x, count = 0, sum = 0, min, max;\n    while (scanf(\"%d\", &x) == 1 && x != -1) {\n        if (count == 0) min = max = x;\n        if (x < min) min = x;\n        if (x > max) max = x;\n        sum += x;\n        count++;\n    }\n    if (count == 0) puts(\"No values\");\n    else printf(\"Count = %d\\nSum = %d\\nMin = %d\\nMax = %d\\nAverage = %.2f\\n\", count, sum, min, max, (double)sum/count);\n    return 0;\n}"
+  },
+  {
+    "id": 68,
+    "title": "Decimal to Hexadecimal",
+    "category": "Number Conversion",
+    "description": "Convert a non-negative decimal integer to hexadecimal.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int n, i = 0, j;\n    char hex[20], digits[] = \"0123456789ABCDEF\";\n    scanf(\"%d\", &n);\n    if (n == 0) { puts(\"0\"); return 0; }\n    while (n > 0) { hex[i++] = digits[n % 16]; n /= 16; }\n    for (j = i - 1; j >= 0; j--) putchar(hex[j]);\n    putchar('\\n');\n    return 0;\n}"
+  },
+  {
+    "id": 69,
+    "title": "Hexadecimal to Decimal",
+    "category": "Number Conversion",
+    "description": "Convert a hexadecimal string to its decimal value.",
+    "code": "#include <stdio.h>\nint main(void) {\n    char s[30];\n    int i = 0, value = 0, digit;\n    scanf(\"%29s\", s);\n    while (s[i] != '\\0') {\n        char c = s[i++];\n        if (c >= '0' && c <= '9') digit = c - '0';\n        else if (c >= 'A' && c <= 'F') digit = c - 'A' + 10;\n        else if (c >= 'a' && c <= 'f') digit = c - 'a' + 10;\n        else { puts(\"Invalid hexadecimal\"); return 0; }\n        value = value * 16 + digit;\n    }\n    printf(\"%d\\n\", value);\n    return 0;\n}"
+  },
+  {
+    "id": 70,
+    "title": "Hollow Square Pattern",
+    "category": "Patterns",
+    "description": "Print a hollow square using nested loops and boundary conditions.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int n, i, j;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= n; j++) {\n            if (i == 1 || i == n || j == 1 || j == n) printf(\"* \");\n            else printf(\"  \");\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}"
   }
 ];
 programs.forEach((program, index) => { program.title = sourcePrograms[index].sourceTitle; program.code = sourcePrograms[index].code; });
