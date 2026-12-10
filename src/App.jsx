@@ -270,7 +270,38 @@ function App(){
   function openProgram(p){setSelected(p);setCode(makeStarter(p));setStdin(details[p.id].input);setOutput('Complete the TODO line, then run your code.');setQuizIndex(0);setAnswer('');setQuizResult(null);setShowSolution(false);setPage('program');window.scrollTo(0,0);}
   function finishGuide(){localStorage.setItem('cq-guide-seen','yes');setShowGuide(false);}
   function complete(id){if(done.includes(id))return;const next=[...done,id];setDone(next);localStorage.setItem('cq-done',JSON.stringify(next));setXp(v=>{localStorage.setItem('cq-xp',String(v+25));return v+25;});}
-  async function run(){setRunning(true);setOutput('Compiling your C program…');try{const res=await fetch('https://emkc.org/api/v2/piston/execute',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:'c',version:'10.2.0',files:[{name:'main.c',content:code}],stdin,args:[],compile_timeout:10000,run_timeout:3000})});if(!res.ok)throw new Error(`Compiler service returned ${res.status}`);const data=await res.json();const r=data.run||{};setOutput([data.compile?.output,r.stdout,r.stderr].filter(Boolean).join('\n')||'Program finished with no output.');}catch(e){setOutput(`Compiler connection failed: ${e.message}\\nYour code is still saved in the editor.`);}finally{setRunning(false);}}
+  async function run(){
+    setRunning(true);
+    setOutput('Connecting to C compiler…');
+    try{
+      if(!code.trim()) throw new Error('Editor is empty. Please enter your C program first.');
+      const listRes=await fetch('https://wandbox.org/api/list.json',{headers:{'Accept':'application/json'}});
+      if(!listRes.ok) throw new Error(`Compiler list request failed (${listRes.status}). Please try again.`);
+      const compilers=await listRes.json();
+      const cCompilers=compilers.filter(item=>String(item.language||'').toLowerCase()==='c' && /^gcc/i.test(item.name||''));
+      if(!cCompilers.length) throw new Error('No GCC C compiler is currently available. Please try again later.');
+      const compiler=cCompilers.find(item=>!/(head|snapshot|trunk)/i.test(item.name))||cCompilers[0];
+      setOutput(`Compiling with ${compiler.name}…`);
+      const res=await fetch('https://wandbox.org/api/compile.json',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({compiler:compiler.name,code,stdin,save:false})
+      });
+      if(!res.ok) throw new Error(`Compiler service returned ${res.status}. Please retry in a moment.`);
+      const data=await res.json();
+      const parts=[];
+      if(data.compiler_error) parts.push(`COMPILE ERROR\n${data.compiler_error}`);
+      else if(data.compiler_output) parts.push(data.compiler_output);
+      if(data.program_output) parts.push(data.program_output);
+      if(data.program_error) parts.push(`RUNTIME ERROR\n${data.program_error}`);
+      if(data.compiler_message) parts.push(data.compiler_message);
+      if(data.program_message) parts.push(data.program_message);
+      if(String(data.status)==='0') setOutput(parts.join('\n').trim()||'Program executed successfully with no output.');
+      else setOutput(parts.join('\n').trim()||`Program finished with status ${data.status??'unknown'}.`);
+    }catch(e){
+      setOutput(`Compiler connection failed: ${e.message}\nYour code is still saved in the editor.`);
+    }finally{setRunning(false);}
+  }
   function submitQuiz(){if(answer==='')return;const ok=Number(answer)===currentQuestion.answer;setQuizResult(ok?'correct':'incorrect');if(ok){const key=`${selected.id}-${quizIndex}`;if(!quizDone[key]){const next={...quizDone,[key]:true};setQuizDone(next);localStorage.setItem('cq-quiz-done',JSON.stringify(next));setXp(v=>{localStorage.setItem('cq-xp',String(v+5));return v+5;});}}}
   function nextQuestion(){setQuizIndex(i=>(i+1)%10);setAnswer('');setQuizResult(null);}
   function saveName(e){e.preventDefault();const n=nameDraft.trim();if(n){setStudent(n);localStorage.setItem('cq-student',n);}}
