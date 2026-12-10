@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { programs, categories } from './data';
+import { pstUnits } from './pstData';
 import './styles.css';
 
 const details = {
@@ -102,8 +103,39 @@ function buildQuiz(program, detail){
   ];
   return q;
 }
+
+function buildPstQuiz(topic, allTopics) {
+  const distractors = allTopics.filter(t => t.id !== topic.id).map(t => t.key);
+  const prompts = [
+    `Which statement best explains "${topic.title}"?`,
+    `What is the central idea of "${topic.title}"?`,
+    `Which point should you remember about "${topic.title}"?`,
+    `Which statement is most closely related to "${topic.title}"?`,
+    `What is the key rule for "${topic.title}"?`,
+    `Which explanation matches "${topic.title}"?`,
+    `What should a student apply when solving "${topic.title}"?`,
+    `Which concept is being tested in "${topic.title}"?`,
+    `Choose the most accurate note about "${topic.title}".`,
+    `Which statement summarizes "${topic.title}"?`
+  ];
+  return prompts.map((question, i) => {
+    const wrong = [];
+    for (let j = 0; j < 3; j++) wrong.push(distractors[(i * 3 + j) % distractors.length] || "Not applicable to this topic.");
+    const options = [topic.key, ...wrong];
+    const shift = i % 4;
+    const shuffled = options.slice(shift).concat(options.slice(0, shift));
+    return { question, options: shuffled, answer: shuffled.indexOf(topic.key), explanation: `${topic.description} ${topic.example}` };
+  });
+}
+
 function App(){
   const [page,setPage]=useState('home');
+  const [pstUnit,setPstUnit]=useState(0);
+  const [pstTopic,setPstTopic]=useState(0);
+  const [pstQuizIndex,setPstQuizIndex]=useState(0);
+  const [pstAnswer,setPstAnswer]=useState('');
+  const [pstChecked,setPstChecked]=useState(false);
+  const [pstShowCode,setPstShowCode]=useState(false);
   const [selected,setSelected]=useState(programs[0]);
   const [search,setSearch]=useState('');
   const [filter,setFilter]=useState('All');
@@ -124,6 +156,12 @@ function App(){
   const filtered=useMemo(()=>programs.filter(p=>(filter==='All'||p.category===filter)&&`${p.title} ${p.description}`.toLowerCase().includes(search.toLowerCase())),[filter,search]);
   const quiz=useMemo(()=>buildQuiz(selected,details[selected.id]),[selected]);
   const currentQuestion=quiz[quizIndex];
+  const activePstUnit=pstUnits[pstUnit];
+  const activePstTopic=activePstUnit.topics[pstTopic];
+  const allPstTopics=pstUnits.flatMap(u=>u.topics);
+  const pstQuiz=buildPstQuiz(activePstTopic,allPstTopics);
+  const activePstQuestion=pstQuiz[pstQuizIndex];
+  function selectPstTopic(ui,ti){setPstUnit(ui);setPstTopic(ti);setPstQuizIndex(0);setPstAnswer('');setPstChecked(false);setPstShowCode(false);}
   function openProgram(p){setSelected(p);setCode(makeStarter(p));setStdin(details[p.id].input);setOutput('Complete the TODO line, then run your code.');setQuizIndex(0);setAnswer('');setQuizResult(null);setShowSolution(false);setPage('program');window.scrollTo(0,0);}
   function finishGuide(){localStorage.setItem('cq-guide-seen','yes');setShowGuide(false);}
   function complete(id){if(done.includes(id))return;const next=[...done,id];setDone(next);localStorage.setItem('cq-done',JSON.stringify(next));setXp(v=>{localStorage.setItem('cq-xp',String(v+25));return v+25;});}
@@ -132,8 +170,8 @@ function App(){
   function nextQuestion(){setQuizIndex(i=>(i+1)%10);setAnswer('');setQuizResult(null);}
   function saveName(e){e.preventDefault();const n=nameDraft.trim();if(n){setStudent(n);localStorage.setItem('cq-student',n);}}
   return <div className="app">
-    <header className="topbar"><button className="logo" onClick={()=>setPage('home')}><span className="logo-icon">C</span><span>C QUEST<small>LEARN C STEP BY STEP</small></span></button><nav><button className={page==='home'?'nav active':'nav'} onClick={()=>setPage('home')}>Home</button><button className={page==='library'||page==='program'?'nav active':'nav'} onClick={()=>setPage('library')}>Programs <span className="nav-count">35</span></button><button className={page==='progress'?'nav active':'nav'} onClick={()=>setPage('progress')}>My progress</button></nav><div className="top-right"><button className="help-button" onClick={()=>setShowGuide(true)}>? Help</button><span className="xp">✦ {xp} XP</span><span className="student">{student||'Guest student'}</span></div></header>
-    {page==='home'&&<main className="wrap"><section className="welcome"><div className="welcome-copy"><span className="eyebrow">C PROGRAMMING · BEGINNER FRIENDLY</span><h1>Learn C programming<br/><em>one program at a time.</em></h1><p>35 lab programs. Complete missing code, run it, understand the logic and answer 10 questions for every topic.</p><div className="actions"><button className="primary" onClick={()=>setPage('library')}>Browse all 35 programs <span>→</span></button><button className="secondary" onClick={()=>openProgram(programs[0])}>Start learning</button></div><div className="creator">A STUDENT LEARNING SPACE · CREATED BY <b>PRIYANSHU RATHI</b></div></div><div className="welcome-art"><div className="code-tile"><span>01</span><b>#include</b> <i>&lt;stdio.h&gt;</i><br/><b>int main</b>() {'{'}<br/>&nbsp;&nbsp;printf(<i>"Hello World!"</i>);<br/>&nbsp;&nbsp;<b>return</b> 0;<br/>{'}'}<div className="tile-bottom"><span className="green-dot"/> C PROGRAM · READY</div></div></div></section>
+    <header className="topbar"><button className="logo" onClick={()=>setPage('home')}><span className="logo-icon">C</span><span>C QUEST<small>LEARN C STEP BY STEP</small></span></button><nav><button className={page==='home'?'nav active':'nav'} onClick={()=>setPage('home')}>Home</button><button className={page==='library'||page==='program'?'nav active':'nav'} onClick={()=>setPage('library')}>Programs <span className="nav-count">35</span></button><button className={page==='pst'?'nav active':'nav'} onClick={()=>setPage('pst')}>PST Syllabus <span className="nav-count">60</span></button><button className={page==='progress'?'nav active':'nav'} onClick={()=>setPage('progress')}>My progress</button></nav><div className="top-right"><button className="help-button" onClick={()=>setShowGuide(true)}>? Help</button><span className="xp">✦ {xp} XP</span><span className="student">{student||'Guest student'}</span></div></header>
+    {page==='home'&&<main className="wrap"><section className="welcome"><div className="welcome-copy"><span className="eyebrow">C PROGRAMMING · BEGINNER FRIENDLY</span><h1>Learn C programming<br/><em>one program at a time.</em></h1><p>Complete PST syllabus in 4 units, plus 35 C lab programs. Learn concepts, study code and practise topic-wise questions.</p><div className="actions"><button className="primary" onClick={()=>setPage('library')}>Browse all 35 programs <span>→</span></button><button className="secondary" onClick={()=>openProgram(programs[0])}>Start learning</button><button className="secondary" onClick={()=>setPage('pst')}>Open PST syllabus →</button></div><div className="creator">A STUDENT LEARNING SPACE · CREATED BY <b>PRIYANSHU RATHI</b></div></div><div className="welcome-art"><div className="code-tile"><span>01</span><b>#include</b> <i>&lt;stdio.h&gt;</i><br/><b>int main</b>() {'{'}<br/>&nbsp;&nbsp;printf(<i>"Hello World!"</i>);<br/>&nbsp;&nbsp;<b>return</b> 0;<br/>{'}'}<div className="tile-bottom"><span className="green-dot"/> C PROGRAM · READY</div></div></div></section>
       <section className="quick-stats"><div><strong>35</strong><span>LAB PROGRAMS</span></div><div><strong>{done.length}/35</strong><span>COMPLETED</span></div><div><strong>{xp}</strong><span>XP EARNED</span></div></section>
       <section className="section-title"><div><span className="eyebrow">YOUR FIRST STEPS</span><h2>How to use C QUEST</h2></div><button className="plain-link" onClick={()=>setShowGuide(true)}>Open guide →</button></section>
       <div className="home-cards"><button onClick={()=>setPage('library')}><span className="home-card-icon">1</span><b>Choose a program</b><p>Open any topic from the 35-program library.</p><span className="card-link">Browse programs →</span></button><button onClick={()=>openProgram(programs[0])}><span className="home-card-icon">2</span><b>Learn and complete code</b><p>Read the lesson, fill the TODO line and run your C code.</p><span className="card-link">Try a program →</span></button><button onClick={()=>setPage('progress')}><span className="home-card-icon">3</span><b>Practise and track</b><p>Answer 10 questions per topic and see your progress.</p><span className="card-link">View progress →</span></button></div>
@@ -146,6 +184,25 @@ function App(){
       <aside className="side-lesson"><section className="info-card"><div className="card-heading"><span className="step">3</span><div><b>Sample run</b><small>Use this to check your program</small></div></div><label className="sample-label">SAMPLE INPUT</label><pre>{details[selected.id].input||'(No input needed)'}</pre><label className="sample-label">EXPECTED OUTPUT</label><pre className="sample-output">{details[selected.id].output}</pre></section><section className="info-card explain"><div className="card-heading"><span className="step">4</span><div><b>Key idea</b><small>Remember this while coding</small></div></div><p>{details[selected.id].idea}</p></section><button className="complete-button" onClick={()=>complete(selected.id)} disabled={done.includes(selected.id)}>{done.includes(selected.id)?'✓ Program completed':'Mark lesson complete · +25 XP'}</button></aside></div>
       <section className="quiz-card"><div className="card-heading"><span className="step">5</span><div><b>Practice quiz · 10 questions</b><small>Each answer includes its own explanation. Earn 5 XP for each correct answer.</small></div><span className="unique-tag">{quizIndex+1} / 10</span></div><div className="quiz-progress"><div style={{width:`${(quizIndex+1)*10}%`}}/></div><h3>{currentQuestion.question}</h3><div className="quiz-options">{currentQuestion.options.map((opt,i)=><button key={`${quizIndex}-${i}`} onClick={()=>{setAnswer(String(i));setQuizResult(null);}} className={answer===String(i)?'quiz-option chosen':'quiz-option'}><span>{String.fromCharCode(65+i)}</span>{opt}</button>)}</div><div className="quiz-actions"><button className="primary" onClick={submitQuiz} disabled={answer===''||quizResult==='correct'}>Check answer</button>{quizResult&&<div className={`answer-explanation ${quizResult}`}><b>{quizResult==='correct'?'Correct! +5 XP':'Not quite — try again.'}</b><p>{currentQuestion.explanation}</p></div>}{quizResult==='correct'&&<button className="secondary" onClick={nextQuestion}>{quizIndex===9?'Restart quiz':'Next question →'}</button>}</div></section>
       <div className="program-nav"><button className="secondary" disabled={selected.id===1} onClick={()=>openProgram(programs[selected.id-2])}>← Previous program</button><span>{selected.id} / 35 · {Object.keys(quizDone).filter(k=>k.startsWith(`${selected.id}-`)).length}/10 quiz answers correct</span><button className="primary" disabled={selected.id===35} onClick={()=>openProgram(programs[selected.id])}>Next program →</button></div><footer>MADE BY PRIYANSHU RATHI</footer></main>}
+    {page==='pst'&&<main className="wrap pst-page">
+      <div className="page-head"><span className="eyebrow">BCA-1004T · PROBLEM SOLVING TECHNIQUES</span><h1>Complete PST syllabus</h1><p>All 4 units · 60 syllabus topics · explanations, examples, C code and 10 concept checks per topic.</p></div>
+      <div className="pst-layout">
+        <aside className="pst-sidebar">
+          {pstUnits.map((unit,ui)=><section className="pst-unit-nav" key={unit.id}>
+            <button className={pstUnit===ui?'pst-unit active':'pst-unit'} onClick={()=>{setPstUnit(ui);setPstTopic(0);setPstQuizIndex(0);setPstAnswer('');setPstChecked(false);}}>
+              <span>{unit.label}</span><b>{unit.title}</b><small>{unit.topics.length} topics</small>
+            </button>
+            {pstUnit===ui&&unit.topics.map((topic,ti)=><button key={topic.id} className={pstTopic===ti?'pst-topic active':'pst-topic'} onClick={()=>selectPstTopic(ui,ti)}>{String(ti+1).padStart(2,'0')} · {topic.title}</button>)}
+          </section>)}
+        </aside>
+        <section className="pst-content">
+          <div className="pst-topic-head"><span className="eyebrow">{activePstUnit.label} · TOPIC {pstTopic+1}/{activePstUnit.topics.length}</span><h2>{activePstTopic.title}</h2></div>
+          <article className="pst-lesson"><h3>Concept explained</h3><p>{activePstTopic.description}</p><div className="pst-example"><b>Example / working idea</b><p>{activePstTopic.example}</p></div><div className="pst-key"><b>Remember</b><p>{activePstTopic.key}</p></div></article>
+          {activePstTopic.code&&<article className="pst-code-card"><div className="card-heading"><div><b>C code example</b><small>{activePstTopic.task||'Study the logic and try changing the input.'}</small></div><button className="secondary small-action" onClick={()=>setPstShowCode(v=>!v)}>{pstShowCode?'Hide code':'Show code'}</button></div>{pstShowCode&&<pre className="pst-code">{activePstTopic.code}</pre>}<p className="pst-code-note">Practice: run the example in your C compiler, then modify it for at least two different test cases.</p></article>}
+          <article className="pst-quiz-card"><div className="card-heading"><div><b>Topic practice · 10 questions</b><small>Choose an answer, then check it to read the explanation.</small></div><span className="unique-tag">{pstQuizIndex+1} / 10</span></div><div className="quiz-progress"><div style={{width:`${(pstQuizIndex+1)*10}%`}}/></div><h3>{activePstQuestion.question}</h3><div className="quiz-options">{activePstQuestion.options.map((opt,i)=><button key={i} className={pstAnswer===String(i)?'quiz-option chosen':'quiz-option'} onClick={()=>{setPstAnswer(String(i));setPstChecked(false);}}><span>{String.fromCharCode(65+i)}</span>{opt}</button>)}</div><div className="quiz-actions"><button className="primary" disabled={pstAnswer===''||pstChecked} onClick={()=>setPstChecked(true)}>Check answer</button>{pstChecked&&<div className={`answer-explanation ${Number(pstAnswer)===activePstQuestion.answer?'correct':'incorrect'}`}><b>{Number(pstAnswer)===activePstQuestion.answer?'Correct!':'Review this concept'}</b><p>{activePstQuestion.explanation}</p></div>}{pstChecked&&<button className="secondary" onClick={()=>{setPstQuizIndex((pstQuizIndex+1)%10);setPstAnswer('');setPstChecked(false);}}>{pstQuizIndex===9?'Restart questions':'Next question →'}</button>}</div></article>
+          <div className="program-nav"><button className="secondary" disabled={pstTopic===0} onClick={()=>selectPstTopic(pstUnit,pstTopic-1)}>← Previous topic</button><span>{activePstUnit.label} · {pstTopic+1} / {activePstUnit.topics.length}</span><button className="primary" disabled={pstTopic===activePstUnit.topics.length-1} onClick={()=>selectPstTopic(pstUnit,pstTopic+1)}>Next topic →</button></div>
+        </section>
+      </div><footer>MADE BY PRIYANSHU RATHI</footer></main>}
     {page==='progress'&&<main className="wrap"><div className="page-head"><span className="eyebrow">YOUR LEARNING JOURNEY</span><h1>My progress</h1><p>Every completed program moves you forward.</p></div><section className="progress-summary"><div><strong>{done.length} <small>/ 35</small></strong><span>PROGRAMS COMPLETED</span></div><div><strong>{xp}</strong><span>TOTAL XP</span></div><div className="progress-track"><div style={{width:`${done.length/35*100}%`}}/></div><p>{Math.round(done.length/35*100)}% of the lab programs completed</p></section><section className="name-card"><form onSubmit={saveName}><label>DISPLAY NAME</label><input value={nameDraft} onChange={e=>setNameDraft(e.target.value)} placeholder={student||'Enter your name'}/><button className="secondary">Save name</button></form></section><div className="section-title"><div><span className="eyebrow">COMPLETED WORK</span><h2>Your finished programs</h2></div></div><div className="program-list">{programs.filter(p=>done.includes(p.id)).map(p=><button className="program-row" key={p.id} onClick={()=>openProgram(p)}><span className="row-number">{String(p.id).padStart(2,'0')}</span><span className="row-main"><b>{p.title}</b><small>{p.description}</small></span><span className="row-done">✓ Done</span></button>)}</div>{!done.length&&<div className="empty">No completed programs yet. Open the program library and start with any topic.</div>}<footer>MADE BY PRIYANSHU RATHI</footer></main>}
     {showGuide&&<div className="guide-backdrop"><section className="guide-modal"><span className="eyebrow">WELCOME TO C QUEST</span><h2>Your simple learning guide</h2><p className="guide-intro">Har program ko isi order mein complete karo. Koi step skip karne ki zaroorat nahi.</p><div className="guide-step"><b>1</b><div><strong>Choose a program</strong><p>Programs tab kholo aur jis topic ko seekhna hai, us par click karo.</p></div></div><div className="guide-step"><b>2</b><div><strong>Read the lesson</strong><p>Definition, working steps, example aur important points samjho.</p></div></div><div className="guide-step"><b>3</b><div><strong>Complete the code</strong><p>Editor mein TODO comment dhoondo, missing statement likho aur Run Code dabao.</p></div></div><div className="guide-step"><b>4</b><div><strong>Practise 10 questions</strong><p>Har answer check karo. Neeche uska explanation milega. Phir Next Question dabao.</p></div></div><div className="guide-actions"><button className="secondary" onClick={finishGuide}>I'll explore first</button><button className="primary" onClick={()=>{finishGuide();setPage('library');}}>Got it · Show programs →</button></div></section></div>}
   </div>;
