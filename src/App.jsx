@@ -54,7 +54,6 @@ const blankTargets = {
   25:'remainder = n % 2;', 26:'decimal = decimal + digit * power;', 27:'decimal = decimal + digit * power;',
   28:'remainder = n % 8;', 29:'remainder = decimal % 8;', 30:'remainder = decimal % 2;',
   31:'flag = 1;', 32:'c = a + b;', 33:'d = a + b + c;', 34:'term = a + i * d;', 35:'term = term * r;'
-  36:'Priyanshu Rathi;'
 };
 const blankReplacements = {
   8:'printf(\"TODO: print the even result\");',
