@@ -244,6 +244,167 @@ export const programs = [
     "category": "Advanced Logic",
     "description": "Generate a geometric progression using first term and common ratio.",
     "code": "#include <stdio.h>\nint main(void) {\n    int a,r,n,term; scanf(\"%d %d %d\",&a,&r,&n);term=a;\n    for(int i=1;i<=n;i++){printf(\"%d \",term);term*=r;}\n    printf(\"\\n\");return 0;\n}"
+  },
+  {
+    "id": 36,
+    "title": "One-Dimensional Array Input and Display",
+    "category": "Arrays",
+    "description": "Read n integers into a one-dimensional array and display them in the same order.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int a[100], n, i;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (i = 0; i < n; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}"
+  },
+  {
+    "id": 37,
+    "title": "One-Dimensional Array Statistics",
+    "category": "Arrays",
+    "description": "Calculate the sum, minimum, maximum and average of array elements.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int a[100], n, i, sum = 0, min, max;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &a[i]);\n        sum += a[i];\n    }\n    min = max = a[0];\n    for (i = 1; i < n; i++) {\n        if (a[i] < min) min = a[i];\n        if (a[i] > max) max = a[i];\n    }\n    printf(\"Sum = %d\\nMinimum = %d\\nMaximum = %d\\nAverage = %.2f\\n\", sum, min, max, (float)sum/n);\n    return 0;\n}"
+  },
+  {
+    "id": 38,
+    "title": "Array Median and Mode",
+    "category": "Arrays",
+    "description": "Sort array values to find the median and determine the most frequent value (mode).",
+    "code": "#include <stdio.h>\nint main(void) {\n    int a[100], n, i, j, t, best = 0, mode, count, bestCount = 0;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (i = 0; i < n-1; i++)\n        for (j = 0; j < n-1-i; j++)\n            if (a[j] > a[j+1]) { t=a[j]; a[j]=a[j+1]; a[j+1]=t; }\n    if (n % 2) printf(\"Median = %.2f\\n\", (float)a[n/2]);\n    else printf(\"Median = %.2f\\n\", (a[n/2-1]+a[n/2])/2.0);\n    for (i = 0; i < n; i++) {\n        count = 0;\n        for (j = 0; j < n; j++) if (a[j] == a[i]) count++;\n        if (count > bestCount) { bestCount=count; mode=a[i]; }\n    }\n    printf(\"Mode = %d\\n\", mode);\n    return 0;\n}"
+  },
+  {
+    "id": 39,
+    "title": "Sequential (Linear) Search",
+    "category": "Searching",
+    "description": "Find a key by checking array elements one by one.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int a[100], n, key, i, pos = -1;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    scanf(\"%d\", &key);\n    for (i = 0; i < n; i++) if (a[i] == key) { pos = i; break; }\n    if (pos == -1) puts(\"Not found\");\n    else printf(\"Found at index %d\\n\", pos);\n    return 0;\n}"
+  },
+  {
+    "id": 40,
+    "title": "Binary Search",
+    "category": "Searching",
+    "description": "Search a key in an already sorted array by repeatedly halving the search range.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int a[100], n, key, i, low=0, high, mid, pos=-1;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    scanf(\"%d\", &key);\n    high = n - 1;\n    while (low <= high) {\n        mid = low + (high-low)/2;\n        if (a[mid] == key) { pos=mid; break; }\n        else if (a[mid] < key) low=mid+1;\n        else high=mid-1;\n    }\n    if (pos == -1) puts(\"Not found\");\n    else printf(\"Found at index %d\\n\", pos);\n    return 0;\n}"
+  },
+  {
+    "id": 41,
+    "title": "Bubble Sort",
+    "category": "Sorting",
+    "description": "Sort array elements in ascending order by swapping adjacent out-of-order values.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int a[100], n, i, j, t;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (i = 0; i < n-1; i++)\n        for (j = 0; j < n-1-i; j++)\n            if (a[j] > a[j+1]) { t=a[j]; a[j]=a[j+1]; a[j+1]=t; }\n    for (i = 0; i < n; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}"
+  },
+  {
+    "id": 42,
+    "title": "Two-Dimensional Array Input and Display",
+    "category": "Arrays",
+    "description": "Read a matrix into a two-dimensional array and display its rows and columns.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int a[10][10], r, c, i, j;\n    scanf(\"%d %d\", &r, &c);\n    for (i = 0; i < r; i++)\n        for (j = 0; j < c; j++) scanf(\"%d\", &a[i][j]);\n    for (i = 0; i < r; i++) {\n        for (j = 0; j < c; j++) printf(\"%d \", a[i][j]);\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+  },
+  {
+    "id": 43,
+    "title": "Matrix Addition",
+    "category": "Matrices",
+    "description": "Add two matrices of the same dimensions element by element.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int a[10][10], b[10][10], r, c, i, j;\n    scanf(\"%d %d\", &r, &c);\n    for (i=0;i<r;i++) for (j=0;j<c;j++) scanf(\"%d\",&a[i][j]);\n    for (i=0;i<r;i++) for (j=0;j<c;j++) scanf(\"%d\",&b[i][j]);\n    for (i=0;i<r;i++) {\n        for (j=0;j<c;j++) printf(\"%d \",a[i][j]+b[i][j]);\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+  },
+  {
+    "id": 44,
+    "title": "Matrix Multiplication",
+    "category": "Matrices",
+    "description": "Multiply compatible matrices using row-by-column multiplication.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int a[10][10], b[10][10], c[10][10]={0}, r1,c1,r2,c2,i,j,k;\n    scanf(\"%d %d\", &r1, &c1);\n    for(i=0;i<r1;i++) for(j=0;j<c1;j++) scanf(\"%d\",&a[i][j]);\n    scanf(\"%d %d\", &r2, &c2);\n    for(i=0;i<r2;i++) for(j=0;j<c2;j++) scanf(\"%d\",&b[i][j]);\n    if(c1!=r2) { puts(\"Invalid dimensions\"); return 0; }\n    for(i=0;i<r1;i++) for(j=0;j<c2;j++)\n        for(k=0;k<c1;k++) c[i][j]+=a[i][k]*b[k][j];\n    for(i=0;i<r1;i++) { for(j=0;j<c2;j++) printf(\"%d \",c[i][j]); printf(\"\\n\"); }\n    return 0;\n}"
+  },
+  {
+    "id": 45,
+    "title": "Matrix Transpose",
+    "category": "Matrices",
+    "description": "Find the transpose by interchanging rows and columns.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int a[10][10], r, c, i, j;\n    scanf(\"%d %d\", &r, &c);\n    for(i=0;i<r;i++) for(j=0;j<c;j++) scanf(\"%d\",&a[i][j]);\n    for(j=0;j<c;j++) {\n        for(i=0;i<r;i++) printf(\"%d \",a[i][j]);\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+  },
+  {
+    "id": 46,
+    "title": "Prime Factors of a Number",
+    "category": "Number Problems",
+    "description": "Print the prime factors of a positive integer using repeated division.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int n, i;\n    scanf(\"%d\", &n);\n    if (n < 2) { puts(\"No prime factors\"); return 0; }\n    for (i = 2; i <= n; i++) {\n        while (n % i == 0) {\n            printf(\"%d \", i);\n            n /= i;\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+  },
+  {
+    "id": 47,
+    "title": "Amicable Numbers",
+    "category": "Number Problems",
+    "description": "Check whether two positive integers are amicable using sums of proper divisors.",
+    "code": "#include <stdio.h>\nint sumProper(int n) {\n    int i, sum = 0;\n    for (i = 1; i <= n/2; i++) if (n % i == 0) sum += i;\n    return sum;\n}\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    if (a != b && sumProper(a) == b && sumProper(b) == a)\n        puts(\"Amicable numbers\");\n    else puts(\"Not amicable numbers\");\n    return 0;\n}"
+  },
+  {
+    "id": 48,
+    "title": "Factorial Using Loop",
+    "category": "Number Problems",
+    "description": "Calculate n! by multiplying all integers from 1 through n.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int n, i;\n    unsigned long long fact = 1;\n    scanf(\"%d\", &n);\n    if (n < 0) { puts(\"Undefined\"); return 0; }\n    for (i = 1; i <= n; i++) fact *= i;\n    printf(\"%llu\\n\", fact);\n    return 0;\n}"
+  },
+  {
+    "id": 49,
+    "title": "Menu-Driven Calculator Using switch",
+    "category": "Selection",
+    "description": "Use switch-case to perform arithmetic selected by an operator.",
+    "code": "#include <stdio.h>\nint main(void) {\n    double a, b;\n    char op;\n    scanf(\"%lf %c %lf\", &a, &op, &b);\n    switch (op) {\n        case '+': printf(\"%.2f\\n\", a+b); break;\n        case '-': printf(\"%.2f\\n\", a-b); break;\n        case '*': printf(\"%.2f\\n\", a*b); break;\n        case '/': if (b != 0) printf(\"%.2f\\n\", a/b); else puts(\"Division by zero\"); break;\n        default: puts(\"Invalid operator\");\n    }\n    return 0;\n}"
+  },
+  {
+    "id": 50,
+    "title": "Demonstrate break and continue",
+    "category": "Loops",
+    "description": "Use break to exit a loop and continue to skip the current iteration.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int i;\n    for (i = 1; i <= 10; i++) {\n        if (i == 4) continue;\n        if (i == 8) break;\n        printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+  },
+  {
+    "id": 51,
+    "title": "Sine Approximation Using Taylor Series",
+    "category": "Mathematical Series",
+    "description": "Approximate sin(x) using the first n Taylor-series terms, with x measured in radians.",
+    "code": "#include <stdio.h>\nint main(void) {\n    double x, term, sum;\n    int n, i;\n    scanf(\"%lf %d\", &x, &n);\n    term = x;\n    sum = term;\n    for (i = 1; i < n; i++) {\n        term *= -x*x / ((2*i)*(2*i+1));\n        sum += term;\n    }\n    printf(\"%.6f\\n\", sum);\n    return 0;\n}"
+  },
+  {
+    "id": 52,
+    "title": "Cosine Approximation Using Taylor Series",
+    "category": "Mathematical Series",
+    "description": "Approximate cos(x) using the first n Taylor-series terms, with x measured in radians.",
+    "code": "#include <stdio.h>\nint main(void) {\n    double x, term = 1.0, sum = 1.0;\n    int n, i;\n    scanf(\"%lf %d\", &x, &n);\n    for (i = 1; i < n; i++) {\n        term *= -x*x / ((2*i-1)*(2*i));\n        sum += term;\n    }\n    printf(\"%.6f\\n\", sum);\n    return 0;\n}"
+  },
+  {
+    "id": 53,
+    "title": "Approximate Pi Using a Series",
+    "category": "Mathematical Series",
+    "description": "Approximate pi using the Gregory-Leibniz series.",
+    "code": "#include <stdio.h>\nint main(void) {\n    int n, i;\n    double sum = 0.0;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) {\n        if (i % 2 == 0) sum += 1.0/(2*i+1);\n        else sum -= 1.0/(2*i+1);\n    }\n    printf(\"%.6f\\n\", 4.0*sum);\n    return 0;\n}"
+  },
+  {
+    "id": 54,
+    "title": "Factorial Using Recursion",
+    "category": "Functions and Recursion",
+    "description": "Calculate factorial by calling a function with a smaller argument until the base case.",
+    "code": "#include <stdio.h>\nunsigned long long fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n-1);\n}\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    if (n < 0) puts(\"Undefined\");\n    else printf(\"%llu\\n\", fact(n));\n    return 0;\n}"
+  },
+  {
+    "id": 55,
+    "title": "String Length and Copy",
+    "category": "Strings",
+    "description": "Use standard string functions strlen and strcpy to find length and copy a string.",
+    "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char s[100], copy[100];\n    scanf(\"%99s\", s);\n    strcpy(copy, s);\n    printf(\"Length = %zu\\nCopy = %s\\n\", strlen(s), copy);\n    return 0;\n}"
+  },
+  {
+    "id": 56,
+    "title": "Reverse a String",
+    "category": "Strings",
+    "description": "Reverse a string in place by swapping characters from both ends.",
+    "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char s[100], t;\n    int i, len;\n    scanf(\"%99s\", s);\n    len = (int)strlen(s);\n    for (i = 0; i < len/2; i++) {\n        t=s[i]; s[i]=s[len-1-i]; s[len-1-i]=t;\n    }\n    printf(\"%s\\n\", s);\n    return 0;\n}"
+  },
+  {
+    "id": 57,
+    "title": "Function Prototype and Return Value (GCD)",
+    "category": "Functions and Recursion",
+    "description": "Use a function prototype, function call and return value to calculate the greatest common divisor.",
+    "code": "#include <stdio.h>\nint gcd(int, int);\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"GCD = %d\\n\", gcd(a, b));\n    return 0;\n}\nint gcd(int a, int b) {\n    while (b != 0) { int t = b; b = a % b; a = t; }\n    return a;\n}"
+  },
+  {
+    "id": 58,
+    "title": "String Concatenation and Comparison",
+    "category": "Strings",
+    "description": "Join two strings with strcat and compare strings with strcmp.",
+    "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char a[100], b[50];\n    scanf(\"%49s %49s\", a, b);\n    strcat(a, b);\n    printf(\"Joined = %s\\n\", a);\n    printf(\"Compare = %d\\n\", strcmp(b, a));\n    return 0;\n}"
   }
 ];
 programs.forEach((program, index) => { program.title = sourcePrograms[index].sourceTitle; program.code = sourcePrograms[index].code; });
