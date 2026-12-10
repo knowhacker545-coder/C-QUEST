@@ -61,7 +61,19 @@ const details = {
   55:{input:"coding",output:"Length = 6\nCopy = coding",idea:"A C string is a character array ending with the null character '\\0'. strlen counts characters before '\\0'; strcpy copies the string including its terminator.",q:"Which header declares strlen and strcpy?",opts:["stdio.h", "string.h", "math.h", "stdlib.h"],a:1,why:"strlen and strcpy are declared in the standard header string.h."},
   56:{input:"hello",output:"olleh",idea:"To reverse a string in place, swap the first and last characters, then move inward until the middle is reached.",q:"How many swaps are needed for a string of length 6?",opts:["3", "6", "5", "2"],a:0,why:"Each swap handles two characters, so floor(6/2) = 3 swaps are needed."},
   57:{input:"48 18",output:"GCD = 6",idea:"A function prototype tells the compiler the function name, return type and parameter types before the call. The Euclidean algorithm repeatedly replaces (a,b) with (b,a%b) until b becomes zero.",q:"What does a function return statement do?",opts:["Sends a value back to the caller","Starts a loop","Declares an array","Reads keyboard input"],a:0,why:"return ends the function and sends its result to the calling code."},
-  58:{input:"cat dog",output:"Joined = catdog\nCompare = 1",idea:"strcat appends one string to another destination string, while strcmp compares two strings lexicographically. The destination must have enough capacity for the combined text and null terminator.",q:"Which function appends one string to another?",opts:["strlen","strcpy","strcat","strcmp"],a:2,why:"strcat appends the source string at the end of the destination string."}
+  58:{input:"cat dog",output:"Joined = catdog\nCompare = 1",idea:"strcat appends one string to another destination string, while strcmp compares two strings lexicographically. The destination must have enough capacity for the combined text and null terminator.",q:"Which function appends one string to another?",opts:["strlen","strcpy","strcat","strcmp"],a:2,why:"strcat appends the source string at the end of the destination string."},
+  59:{input:"5",output:"*\n* *\n* * *\n* * * *\n* * * * *",idea:"A nested loop prints j stars on row i; the outer loop controls rows.",q:"Which statement best describes this program?",opts:["A nested loop prints j stars on row i; the outer loop controls rows.", "It sorts strings alphabetically.", "It reads a file from disk.", "It creates a network connection."],a:0,why:"A nested loop prints j stars on row i; the outer loop controls rows."},
+  60:{input:"4",output:"* * * *\n* * *\n* *\n*",idea:"The outer loop decreases the number of rows; the inner loop prints the stars in each row.",q:"Which statement best describes this program?",opts:["The outer loop decreases the number of rows; the inner loop prints the stars in each row.", "It sorts strings alphabetically.", "It reads a file from disk.", "It creates a network connection."],a:0,why:"The outer loop decreases the number of rows; the inner loop prints the stars in each row."},
+  61:{input:"4",output:"1\n1 2\n1 2 3\n1 2 3 4",idea:"The row number controls how many values are printed, and j prints values from 1 through i.",q:"Which statement best describes this program?",opts:["The row number controls how many values are printed, and j prints values from 1 through i.", "It sorts strings alphabetically.", "It reads a file from disk.", "It creates a network connection."],a:0,why:"The row number controls how many values are printed, and j prints values from 1 through i."},
+  62:{input:"3",output:"1   2   3\n2   4   6\n3   6   9",idea:"The outer loop selects a row and the inner loop calculates each column value.",q:"Which statement best describes this program?",opts:["The outer loop selects a row and the inner loop calculates each column value.", "It sorts strings alphabetically.", "It reads a file from disk.", "It creates a network connection."],a:0,why:"The outer loop selects a row and the inner loop calculates each column value."},
+  63:{input:"",output:"Post-increment = 5\nAfter post-increment = 6\nPre-increment = 6\nPost-decrement = 6\nAfter post-decrement = 5\nPre-decrement = 5",idea:"Postfix uses the old value before changing it; prefix changes the value before it is used.",q:"Which statement best describes this program?",opts:["Postfix uses the old value before changing it; prefix changes the value before it is used.", "It sorts strings alphabetically.", "It reads a file from disk.", "It creates a network connection."],a:0,why:"Postfix uses the old value before changing it; prefix changes the value before it is used."},
+  64:{input:"5",output:"Sum = 15",idea:"A for loop is suitable when the number of repetitions is known; i is the loop counter.",q:"Which statement best describes this program?",opts:["A for loop is suitable when the number of repetitions is known; i is the loop counter.", "It sorts strings alphabetically.", "It reads a file from disk.", "It creates a network connection."],a:0,why:"A for loop is suitable when the number of repetitions is known; i is the loop counter."},
+  65:{input:"5",output:"1 2 3 4 5",idea:"while checks its condition before the loop body, so it may execute zero times.",q:"Which statement best describes this program?",opts:["while checks its condition before the loop body, so it may execute zero times.", "It sorts strings alphabetically.", "It reads a file from disk.", "It creates a network connection."],a:0,why:"while checks its condition before the loop body, so it may execute zero times."},
+  66:{input:"3",output:"1 2 3",idea:"do-while checks its condition after the body, so the body executes at least once.",q:"Which statement best describes this program?",opts:["do-while checks its condition after the body, so the body executes at least once.", "It sorts strings alphabetically.", "It reads a file from disk.", "It creates a network connection."],a:0,why:"do-while checks its condition after the body, so the body executes at least once."},
+  67:{input:"10 20 5 -1",output:"Count = 3\nSum = 35\nMin = 5\nMax = 20\nAverage = 11.67",idea:"The sentinel -1 ends input and is not included in the statistics. The first value initializes min and max.",q:"Which statement best describes this program?",opts:["The sentinel -1 ends input and is not included in the statistics. The first value initializes min and max.", "It sorts strings alphabetically.", "It reads a file from disk.", "It creates a network connection."],a:0,why:"The sentinel -1 ends input and is not included in the statistics. The first value initializes min and max."},
+  68:{input:"255",output:"FF",idea:"Repeatedly divide by 16, store each remainder as a hexadecimal digit, then print the digits in reverse order.",q:"Which statement best describes this program?",opts:["Repeatedly divide by 16, store each remainder as a hexadecimal digit, then print the digits in reverse order.", "It sorts strings alphabetically.", "It reads a file from disk.", "It creates a network connection."],a:0,why:"Repeatedly divide by 16, store each remainder as a hexadecimal digit, then print the digits in reverse order."},
+  69:{input:"1A",output:"26",idea:"Process digits from left to right. Each step shifts the accumulated value by base 16 and adds the next digit.",q:"Which statement best describes this program?",opts:["Process digits from left to right. Each step shifts the accumulated value by base 16 and adds the next digit.", "It sorts strings alphabetically.", "It reads a file from disk.", "It creates a network connection."],a:0,why:"Process digits from left to right. Each step shifts the accumulated value by base 16 and adds the next digit."},
+  70:{input:"4",output:"* * * *\n*     *\n*     *\n* * * *",idea:"Print stars on the first and last rows or first and last columns; print spaces inside.",q:"Which statement best describes this program?",opts:["Print stars on the first and last rows or first and last columns; print spaces inside.", "It sorts strings alphabetically.", "It reads a file from disk.", "It creates a network connection."],a:0,why:"Print stars on the first and last rows or first and last columns; print spaces inside."}
 };
 
  
@@ -101,6 +113,18 @@ const blankTargets = {
   56:"t=s[i]; s[i]=s[len-1-i]; s[len-1-i]=t;",
   57:"return a;",
   58:"strcat(a, b);",
+  59:"printf(\"* \");",
+  60:"printf(\"* \");",
+  61:"printf(\"%d \", j);",
+  62:"printf(\"%4d\", i * j);",
+  63:"printf(\"Post-increment = %d\\n\", a++);",
+  64:"sum += i;",
+  65:"i++;",
+  66:"} while (i <= n);",
+  67:"sum += x;",
+  68:"hex[i++] = digits[n % 16];",
+  69:"value = value * 16 + digit;",
+  70:"if (i == 1 || i == n || j == 1 || j == n) printf(\"* \");"
 };
 const blankReplacements = {
   8:'printf(\"TODO: print the even result\");',
@@ -132,6 +156,18 @@ const blankReplacements = {
   56:"/* TODO: complete this array/algorithm statement */",
   57:"return 0; /* TODO: return the GCD */",
   58:"/* TODO: concatenate the strings */",
+  59:'printf("/* TODO: print a star */");',
+  60:'printf("/* TODO: print a star */");',
+  61:'printf("/* TODO: print the current number */");',
+  62:'printf("/* TODO: print the product */");',
+  63:'printf("TODO: demonstrate increment/decrement");',
+  64:'sum += /* TODO: add the counter */ 0;',
+  65:'printf("%d ", /* TODO: print the counter */ i);',
+  66:'} while (/* TODO: complete the condition */ 0);',
+  67:'sum += /* TODO: add the current value */ 0;',
+  68:'hex[i++] = digits[/* TODO: calculate remainder */ 0];',
+  69:'value = value * 16 + /* TODO: convert the digit */ 0;',
+  70:'if (/* TODO: write the border condition */ 0) printf("* "); else printf("  ");',
 };
 function makeStarter(program){
   const target=blankTargets[program.id];
